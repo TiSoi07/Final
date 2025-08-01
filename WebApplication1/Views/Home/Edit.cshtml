@@ -1,0 +1,45 @@
+﻿@model WebApplication1.Models.Product
+
+@{
+    ViewBag.Title = "Edit Product";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <h2>✏️ Edit Product</h2>
+    <hr />
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.HiddenFor(model => model.product_id)
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.product_name, htmlAttributes: new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.product_name, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.product_name, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.price, htmlAttributes: new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.price, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.price, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.brand_name, htmlAttributes: new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.brand_name, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.brand_name, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.category_id, htmlAttributes: new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.category_id, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.category_id, "", new { @class = "text-danger" })
+        </div>
+
+        <button type="submit" class="btn btn-success">💾 Save</button>
+        @Html.ActionLink("❌ Cancel", "Index", null, new { @class = "btn btn-secondary ms-2" })
+    }
+</div>

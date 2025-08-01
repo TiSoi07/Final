@@ -1,0 +1,37 @@
+﻿@{
+    ViewBag.Title = "Dashboard Admin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">📊 Bảng Điều Khiển Quản Trị</h2>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow text-white bg-success">
+                <div class="card-body text-center">
+                    <h5 class="card-title">🛒 Tổng số sản phẩm</h5>
+                    <p class="fs-3 fw-bold">@ViewBag.TotalProducts</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow text-white bg-info">
+                <div class="card-body text-center">
+                    <h5 class="card-title">📦 Tổng đơn hàng</h5>
+                    <p class="fs-3 fw-bold">@ViewBag.TotalOrders</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow text-white bg-warning">
+                <div class="card-body text-center">
+                    <h5 class="card-title">👤 Tổng người dùng</h5>
+                    <p class="fs-3 fw-bold">@ViewBag.TotalUsers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

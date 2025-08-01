@@ -1,0 +1,41 @@
+﻿@model WebApplication1.Models.Product
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <!-- Cột ảnh sản phẩm -->
+        <div class="col-md-6">
+            <div class="border rounded p-3">
+                <img src="@Url.Content(Model.image_url ?? "~/images/placeholder.png")" class="img-fluid w-100" style="object-fit: contain;" alt="Ảnh chính" />
+
+                <div class="d-flex gap-2 mt-3">
+                    <!-- Ảnh nhỏ giả lập -->
+                    <img src="~/images/placeholder.png" class="img-thumbnail" style="width: 60px; height: 60px;" />
+                    <img src="~/images/placeholder.png" class="img-thumbnail" style="width: 60px; height: 60px;" />
+                    <img src="~/images/placeholder.png" class="img-thumbnail" style="width: 60px; height: 60px;" />
+                    <img src="~/images/placeholder.png" class="img-thumbnail" style="width: 60px; height: 60px;" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Cột thông tin sản phẩm -->
+        <div class="col-md-6">
+            <h2>@Model.product_name</h2>
+            <h4 class="text-danger fw-bold">@string.Format("{0:N0} ₫", Model.price)</h4>
+
+            <p><strong>Thương hiệu:</strong> @Model.brand_name</p>
+            <p><strong>Mã danh mục:</strong> @Model.category_id</p>
+
+            <div class="mt-4">
+                <a href="@Url.Action("AddToCart", "Cart", new { productId = Model.product_id })" class="btn btn-success btn-lg me-2">
+                    🛒 Thêm vào giỏ
+                </a>
+                <a href="@Url.Action("Index", "Home")" class="btn btn-secondary btn-lg">⬅ Quay lại</a>
+            </div>
+        </div>
+    </div>
+</div>
