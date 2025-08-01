@@ -917,9 +917,10 @@ namespace WebApplication1.Models
 		private string _category_name;
 		
 		private EntitySet<Product> _Products;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
+        internal string type;
+
+        #region Extensibility Method Definitions
+        partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
     partial void OnCreated();
     partial void Oncategory_idChanging(long value);

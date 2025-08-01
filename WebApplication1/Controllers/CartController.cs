@@ -196,7 +196,7 @@ namespace WebApplication1.Controllers
                 db.OrderItems.InsertOnSubmit(orderItem);
 
                 LogEvent(
-                    eventType: "PlaceOrder",
+                    eventType: "Purchase",
                     productId: (int?)item.product_id,
                     categoryId: (int?)item.Product?.category_id,
                     categoryCode: item.Product?.Category?.category_code,

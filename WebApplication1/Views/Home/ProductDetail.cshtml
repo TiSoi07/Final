@@ -10,7 +10,7 @@
         <!-- Cột ảnh sản phẩm -->
         <div class="col-md-6">
             <div class="border rounded p-3">
-                <img src="@Url.Content(Model.image_url ?? "~/images/placeholder.png")" class="img-fluid w-100" style="object-fit: contain;" alt="Ảnh chính" />
+                <img src="@Url.Content("~/Content" + Model.image_url)" class="img-fluid w-100" style="object-fit: contain;" alt="@Model.product_name" />
 
                 <div class="d-flex gap-2 mt-3">
                     <!-- Ảnh nhỏ giả lập -->
@@ -39,3 +39,11 @@
         </div>
     </div>
 </div>
+@*<script>
+    window.addEventListener("beforeunload", function () {
+        navigator.sendBeacon('/Event/Track', JSON.stringify({
+            eventType: 'ViewEnd',
+            productId: @Model.product_id
+        }));
+    });
+</script>*@

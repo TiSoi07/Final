@@ -1,0 +1,95 @@
+﻿@model Tuple<List<WebApplication1.Models.Category>, List<WebApplication1.Models.Category>>
+
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var categories1 = Model.Item1;
+    var categories2 = Model.Item2;
+    var catWithProducts = ViewBag.CategoriesWithProducts as List<Tuple<WebApplication1.Models.Category, List<WebApplication1.Models.Product>>>;
+    var sectionId = 0;
+}
+
+<style>
+    .scroll-container {
+        display: flex;
+        overflow-x: auto;
+        gap: 1rem;
+        scroll-behavior: smooth;
+    }
+
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+    .card {
+        min-width: 220px;
+        max-width: 220px;
+        flex: 0 0 auto;
+    }
+
+    .card-img-top {
+        height: 180px;
+        object-fit: cover;
+    }
+</style>
+
+<script>
+    function scrollNext(id) {
+        document.getElementById(id).scrollBy({ left: 250, behavior: 'smooth' });
+    }
+
+    function scrollPrev(id) {
+        document.getElementById(id).scrollBy({ left: -250, behavior: 'smooth' });
+    }
+</script>
+
+<div class="container-fluid mt-4">
+    <div class="row">
+    
+
+        <!-- Main content -->
+        <div class="col-lg-9">
+            <div class="container">
+                @if (catWithProducts != null && catWithProducts.Any())
+                {
+                    foreach (var group in catWithProducts)
+                    {
+                        var category = group.Item1;
+                        var products = group.Item2;
+                        var sliderId = "slider" + sectionId++;
+
+                        <div class="mb-5">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h4 class="text-primary mb-0">@category.category_name</h4>
+                                <div>
+                                    <button class="btn btn-outline-secondary btn-sm me-2" onclick="scrollPrev('@sliderId')">←</button>
+                                    <button class="btn btn-outline-secondary btn-sm" onclick="scrollNext('@sliderId')">→</button>
+                                    <a href="@Url.Action("CategoryProducts", "Home", new { id = category.category_id })" class="btn btn-outline-primary btn-sm ms-2">Xem thêm</a>
+                                </div>
+                            </div>
+
+                            <div class="scroll-container" id="@sliderId">
+                                @foreach (var item in products)
+                                {
+                                    <div class="card shadow-sm">
+                                        <img src="@Url.Content("~/Content"+@item.image_url)" class="card-img-top" alt="@item.product_name" />
+
+                                        <div class="card-body">
+                                            <h6 class="card-title">@item.product_name</h6>
+                                            <p class="card-text text-danger fw-bold">@string.Format("{0:N0} ₫", item.price)</p>
+                                            <a href="@Url.Action("ProductDetail", "Home", new { id = item.product_id })" class="btn btn-sm btn-primary">Xem chi tiết</a>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-info">Không có sản phẩm để hiển thị.</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

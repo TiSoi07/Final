@@ -7,6 +7,7 @@ using WebApplication1.Models;
 namespace WebApplication1.Controllers
 {
     public class HomeController : BaseController
+
     {
         private readonly dbWebOnlineDataContext db = new dbWebOnlineDataContext();
 
@@ -39,6 +40,7 @@ namespace WebApplication1.Controllers
             }
 
             ViewBag.CategoriesWithProducts = catWithProducts;
+
 
             // Gửi model để hiển thị sidebar (2 nhóm danh mục)
             return View(Tuple.Create(cosmeticsCategories, electronicsCategories));
